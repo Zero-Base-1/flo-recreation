@@ -6,6 +6,7 @@ import { colors, radii, spacing } from '@/theme/tokens';
 
 interface Props {
   prediction: CyclePrediction;
+  isPeriodLoggedToday?: boolean;
   onLogPeriodPress: () => void;
 }
 
@@ -16,7 +17,7 @@ const PHASE_LABELS: Record<CyclePrediction['current_phase'], { label: string; co
   luteal: { label: 'Luteal Phase', color: colors.ovulationPurple },
 };
 
-export function CycleRing({ prediction, onLogPeriodPress }: Props) {
+export function CycleRing({ prediction, isPeriodLoggedToday, onLogPeriodPress }: Props) {
   const size = 250;
   const strokeWidth = 18;
   const radius = (size - strokeWidth) / 2;
@@ -79,8 +80,14 @@ export function CycleRing({ prediction, onLogPeriodPress }: Props) {
         </View>
       </View>
 
-      <TouchableOpacity style={styles.ctaButton} onPress={onLogPeriodPress} activeOpacity={0.85}>
-        <Text style={styles.ctaText}>Log Period</Text>
+      <TouchableOpacity
+        style={[styles.ctaButton, isPeriodLoggedToday && styles.ctaButtonUndo]}
+        onPress={onLogPeriodPress}
+        activeOpacity={0.85}
+      >
+        <Text style={[styles.ctaText, isPeriodLoggedToday && styles.ctaTextUndo]}>
+          {isPeriodLoggedToday ? 'Undo Period Log' : 'Log Period'}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -136,9 +143,17 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: radii.pill,
   },
+  ctaButtonUndo: {
+    backgroundColor: colors.primarySoft,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+  },
   ctaText: {
     color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 15,
+  },
+  ctaTextUndo: {
+    color: colors.primaryDark,
   },
 });

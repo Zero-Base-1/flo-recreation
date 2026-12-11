@@ -13,7 +13,9 @@ interface FloContextValue {
   snapshot: LocalStoreSnapshot;
   prediction: CyclePrediction;
   logPeriodStart: (isoDate: string) => Promise<void>;
+  removePeriodStart: (isoDate: string) => Promise<void>;
   saveDailyLog: (entry: DailyLogEntry) => Promise<void>;
+  deleteDailyLog: (isoDate: string) => Promise<void>;
   updateSettings: (patch: Partial<UserSettingsState>) => Promise<void>;
   resetAllData: () => Promise<void>;
 }
@@ -62,6 +64,11 @@ export function FloProvider({ children }: { children: React.ReactNode }) {
     await persist({ ...snapshot, periodStarts: nextStarts });
   };
 
+  const removePeriodStart = async (isoDate: string) => {
+    const nextStarts = snapshot.periodStarts.filter((d) => d !== isoDate);
+    await persist({ ...snapshot, periodStarts: nextStarts });
+  };
+
   const saveDailyLog = async (entry: DailyLogEntry) => {
     await persist({
       ...snapshot,
@@ -70,6 +77,13 @@ export function FloProvider({ children }: { children: React.ReactNode }) {
         [entry.log_date]: entry,
       },
     });
+  };
+
+  const deleteDailyLog = async (isoDate: string) => {
+    const nextLogs = { ...snapshot.dailyLogs };
+    delete nextLogs[isoDate];
+    const nextStarts = snapshot.periodStarts.filter((d) => d !== isoDate);
+    await persist({ ...snapshot, dailyLogs: nextLogs, periodStarts: nextStarts });
   };
 
   const updateSettings = async (patch: Partial<UserSettingsState>) => {
@@ -91,7 +105,9 @@ export function FloProvider({ children }: { children: React.ReactNode }) {
         snapshot,
         prediction,
         logPeriodStart,
+        removePeriodStart,
         saveDailyLog,
+        deleteDailyLog,
         updateSettings,
         resetAllData,
       }}

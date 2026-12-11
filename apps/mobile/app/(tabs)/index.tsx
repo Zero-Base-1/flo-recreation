@@ -8,9 +8,10 @@ import { colors, radii, spacing } from '@/theme/tokens';
 
 export default function TodayScreen() {
   const router = useRouter();
-  const { snapshot, prediction, logPeriodStart } = useFlo();
+  const { snapshot, prediction, logPeriodStart, removePeriodStart } = useFlo();
   const today = todayIso();
   const todayLog = snapshot.dailyLogs[today];
+  const isPeriodLoggedToday = snapshot.periodStarts.includes(today);
 
   const loggedCount =
     (todayLog?.symptoms.length ?? 0) +
@@ -33,7 +34,10 @@ export default function TodayScreen() {
         <View style={styles.heroCard}>
           <CycleRing
             prediction={prediction}
-            onLogPeriodPress={() => logPeriodStart(today)}
+            isPeriodLoggedToday={isPeriodLoggedToday}
+            onLogPeriodPress={() =>
+              isPeriodLoggedToday ? removePeriodStart(today) : logPeriodStart(today)
+            }
           />
         </View>
 

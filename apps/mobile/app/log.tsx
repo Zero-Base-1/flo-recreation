@@ -19,8 +19,9 @@ export default function LogModalScreen() {
   const params = useLocalSearchParams<{ date?: string }>();
   const logDate = params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : todayIso();
 
-  const { snapshot, saveDailyLog, logPeriodStart } = useFlo();
+  const { snapshot, saveDailyLog, deleteDailyLog, logPeriodStart, removePeriodStart } = useFlo();
   const existing = snapshot.dailyLogs[logDate];
+  const isPeriodLogged = snapshot.periodStarts.includes(logDate);
 
   const [selectedTags, setSelectedTags] = useState<string[]>([
     ...(existing?.symptoms ?? []),
@@ -64,7 +65,14 @@ export default function LogModalScreen() {
 
     if (flow && flow !== 'spotting') {
       await logPeriodStart(logDate);
+    } else if (isPeriodLogged) {
+      await removePeriodStart(logDate);
     }
+    router.back();
+  };
+
+  const handleClearDay = async () => {
+    await deleteDailyLog(logDate);
     router.back();
   };
 
@@ -134,6 +142,12 @@ export default function LogModalScreen() {
             placeholder="Optional daily notes..."
           />
         </View>
+
+        {(existing || isPeriodLogged) ? (
+          <TouchableOpacity style={styles.clearBtn} onPress={handleClearDay}>
+            <Text style={styles.clearBtnText}>Clear / Undo All Logs for {logDate}</Text>
+          </TouchableOpacity>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -184,5 +198,17 @@ const styles = StyleSheet.create({
     padding: 10,
     fontSize: 15,
     color: colors.text,
+  },
+  clearBtn: {
+    paddingVertical: 14,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.danger,
+    alignItems: 'center',
+  },
+  clearBtnText: {
+    color: colors.danger,
+    fontWeight: '700',
+    fontSize: 14,
   },
 });
