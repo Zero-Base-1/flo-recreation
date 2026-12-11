@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Flo Recreation",
+    "slug": "flo-recreation",
+    "version": "1.0.0",
+    "scheme": "flo-rec",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router", "expo-sqlite", "expo-secure-store"]
+  }
+}

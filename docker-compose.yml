@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: flo
+      POSTGRES_PASSWORD: flo
+      POSTGRES_DB: flo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./services/api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://flo:flo@postgres:5432/flo
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2}
+    depends_on:
+      - postgres
+
+  relay:
+    build: ./services/relay
+    ports:
+      - "8001:8001"
+    environment:
+      CORE_API_URL: http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

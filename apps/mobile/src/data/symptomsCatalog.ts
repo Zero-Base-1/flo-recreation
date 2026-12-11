@@ -1,0 +1,141 @@
+export interface LogCategory {
+  id: string;
+  title: string;
+  type: 'single' | 'multi';
+  items: { id: string; label: string }[];
+}
+
+export const SYMPTOM_CATEGORIES: LogCategory[] = [
+  {
+    id: 'flow',
+    title: 'Menstrual Flow',
+    type: 'single',
+    items: [
+      { id: 'spotting', label: 'Spotting' },
+      { id: 'light', label: 'Light' },
+      { id: 'medium', label: 'Medium' },
+      { id: 'heavy', label: 'Heavy' },
+      { id: 'clots', label: 'Blood clots' },
+    ],
+  },
+  {
+    id: 'pain',
+    title: 'Pain & Cramps',
+    type: 'multi',
+    items: [
+      { id: 'cramps', label: 'Cramps' },
+      { id: 'severe_cramps', label: 'Severe cramps' },
+      { id: 'pelvic_pain', label: 'Pelvic pain' },
+      { id: 'lower_back_pain', label: 'Lower back pain' },
+      { id: 'headache', label: 'Headache' },
+      { id: 'migraine', label: 'Migraine' },
+      { id: 'breast_tenderness', label: 'Breast tenderness' },
+      { id: 'ovulation_pain', label: 'Ovulation pain' },
+      { id: 'joint_pain', label: 'Joint / muscle ache' },
+      { id: 'painful_intercourse', label: 'Painful sex' },
+    ],
+  },
+  {
+    id: 'moods',
+    title: 'Moods & Emotions',
+    type: 'multi',
+    items: [
+      { id: 'calm', label: 'Calm' },
+      { id: 'happy', label: 'Happy' },
+      { id: 'energetic', label: 'Energetic' },
+      { id: 'sensitive', label: 'Sensitive' },
+      { id: 'irritable', label: 'Irritable' },
+      { id: 'anxious', label: 'Anxious' },
+      { id: 'sad', label: 'Sad / Low' },
+      { id: 'mood_swings', label: 'Mood swings' },
+      { id: 'brain_fog', label: 'Brain fog' },
+      { id: 'motivated', label: 'Motivated' },
+      { id: 'overwhelmed', label: 'Overwhelmed' },
+      { id: 'confident', label: 'Confident' },
+    ],
+  },
+  {
+    id: 'cervical_mucus',
+    title: 'Discharge / Cervical Mucus',
+    type: 'single',
+    items: [
+      { id: 'dry', label: 'Dry / None' },
+      { id: 'sticky', label: 'Sticky' },
+      { id: 'creamy', label: 'Creamy' },
+      { id: 'watery', label: 'Watery' },
+      { id: 'egg_white', label: 'Egg-white (Fertile)' },
+      { id: 'unusual', label: 'Unusual' },
+    ],
+  },
+  {
+    id: 'lh_test',
+    title: 'Ovulation (LH) Test',
+    type: 'single',
+    items: [
+      { id: 'negative', label: 'Negative' },
+      { id: 'high', label: 'High' },
+      { id: 'peak', label: 'Peak (+)' },
+    ],
+  },
+  {
+    id: 'digestion',
+    title: 'Digestion & Gut',
+    type: 'multi',
+    items: [
+      { id: 'bloating', label: 'Bloating' },
+      { id: 'nausea', label: 'Nausea' },
+      { id: 'constipation', label: 'Constipation' },
+      { id: 'diarrhea', label: 'Diarrhea' },
+      { id: 'cravings', label: 'Cravings' },
+      { id: 'appetite_loss', label: 'Low appetite' },
+      { id: 'acid_reflux', label: 'Heartburn' },
+    ],
+  },
+  {
+    id: 'skin_hair',
+    title: 'Skin, Hair & Hormones',
+    type: 'multi',
+    items: [
+      { id: 'acne', label: 'Acne / Breakouts' },
+      { id: 'oily_skin', label: 'Oily skin' },
+      { id: 'dry_skin', label: 'Dry skin' },
+      { id: 'glowing_skin', label: 'Clear / Glowing' },
+      { id: 'hair_thinning', label: 'Hair shedding' },
+      { id: 'excess_hair', label: 'Excess facial/body hair' },
+      { id: 'hot_flashes', label: 'Hot flashes' },
+      { id: 'night_sweats', label: 'Night sweats' },
+    ],
+  },
+  {
+    id: 'energy_sleep',
+    title: 'Energy & Sleep',
+    type: 'multi',
+    items: [
+      { id: 'fatigue', label: 'Fatigue' },
+      { id: 'insomnia', label: 'Insomnia' },
+      { id: 'restless_sleep', label: 'Restless sleep' },
+      { id: 'good_sleep', label: 'Rested' },
+      { id: 'dizziness', label: 'Dizziness' },
+      { id: 'chills', label: 'Chills' },
+    ],
+  },
+  {
+    id: 'lifestyle',
+    title: 'Lifestyle & Activity',
+    type: 'multi',
+    items: [
+      { id: 'cardio', label: 'Cardio' },
+      { id: 'strength', label: 'Strength training' },
+      { id: 'yoga', label: 'Yoga / Stretching' },
+      { id: 'walking', label: 'Walking' },
+      { id: 'meditation', label: 'Meditation' },
+      { id: 'alcohol', label: 'Alcohol' },
+      { id: 'caffeine_high', label: 'High caffeine' },
+      { id: 'travel', label: 'Travel' },
+      { id: 'high_stress', label: 'High stress' },
+      { id: 'sex_protected', label: 'Protected sex' },
+      { id: 'sex_unprotected', label: 'Unprotected sex' },
+      { id: 'high_libido', label: 'High libido' },
+    ],
+  },
+];
